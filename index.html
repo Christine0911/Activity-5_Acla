@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Info Retrieval</title>
+
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #444;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        background: #f9f9f9;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #a6c1ee;
+        color: #333;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #89aee6;
+    }
+
+    #result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #f7f9fc;
+        min-height: 60px;
+        text-align: left;
+        color: #333;
+    }
+
+    .label {
+        font-weight: bold;
+        color: #666;
+    }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🔍 User Info</h2>
+
+        <input type="number" id="userId" placeholder="Enter User ID (1-3)">
+        <br>
+        <button onclick="getUser()">Get Info</button>
+
+        <div id="result">No data yet...</div>
+    </div>
+
+    <script>
+        function getUser() {
+            const userId = document.getElementById("userId").value;
+
+            if (!userId) {
+                alert("Please enter a User ID");
+                return;
+            }
+
+            document.getElementById("result").innerHTML = "Loading...";
+
+            fetch("process.php?id=" + userId)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById("result").innerHTML = data.error;
+                    } else {
+                        document.getElementById("result").innerHTML =
+                            "<span class='label'>Name:</span> " + data.name + "<br>" +
+                            "<span class='label'>Email:</span> " + data.email + "<br>" +
+                            "<span class='label'>Age:</span> " + data.age;
+                    }
+                })
+                .catch(error => {
+                    document.getElementById("result").innerHTML = "Error loading data";
+                    console.error("Error:", error);
+                });
+        }
+    </script>
+
+</body>
+</html>
